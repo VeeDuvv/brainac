@@ -18,54 +18,61 @@
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
 
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/VeeDuvv/brainac.git
    cd brainac
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Configure environment variables**
+
    ```bash
    cp .env.example .env.local
    ```
-   
+
    Edit `.env.local` and add your OpenAI API key:
+
    ```
    OPENAI_API_KEY=sk-your-api-key-here
    ```
 
 4. **Start the development server**
+
    ```bash
    npm run dev
    ```
 
 5. **Open your browser**
-   
+
    Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## 🎯 How to Use
 
 1. **Start a Book** — Click "Start Reading a Book" and enter:
+
    - Book title
    - Author name
    - Your current chapter
    - Total chapters (optional)
 
 2. **Ask Questions** — Type or speak your questions:
-   - *"Who is Gatsby and what do we know about him so far?"*
-   - *"Can you explain the symbolism of the green light?"*
-   - *"What's the relationship between Nick and Daisy?"*
-   - *"Show me what the party at Gatsby's mansion looks like"*
+
+   - _"Who is Gatsby and what do we know about him so far?"_
+   - _"Can you explain the symbolism of the green light?"_
+   - _"What's the relationship between Nick and Daisy?"_
+   - _"Show me what the party at Gatsby's mansion looks like"_
 
 3. **Get Insights** — Brainac responds with:
    - Thoughtful explanations (spoiler-free!)
@@ -75,15 +82,15 @@
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|------------|---------|
-| **Next.js 15** | React framework with App Router |
-| **TypeScript** | Type-safe development |
-| **Tailwind CSS** | Styling and design |
-| **OpenAI GPT-4** | AI conversations |
-| **OpenAI Whisper** | Voice-to-text transcription |
-| **OpenAI TTS** | Text-to-speech responses |
-| **DALL-E 3** | AI image generation |
+| Technology         | Purpose                         |
+| ------------------ | ------------------------------- |
+| **Next.js 15**     | React framework with App Router |
+| **TypeScript**     | Type-safe development           |
+| **Tailwind CSS**   | Styling and design              |
+| **OpenAI GPT-4**   | AI conversations                |
+| **OpenAI Whisper** | Voice-to-text transcription     |
+| **OpenAI TTS**     | Text-to-speech responses        |
+| **DALL-E 3**       | AI image generation             |
 
 ## 📁 Project Structure
 

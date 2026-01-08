@@ -11,7 +11,11 @@ interface ChatInterfaceProps {
   onNewMessage: (message: Message) => void;
 }
 
-export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInterfaceProps) {
+export function ChatInterface({
+  bookContext,
+  messages,
+  onNewMessage,
+}: ChatInterfaceProps) {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
@@ -28,7 +32,8 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.style.height = "auto";
-      inputRef.current.style.height = Math.min(inputRef.current.scrollHeight, 150) + "px";
+      inputRef.current.style.height =
+        Math.min(inputRef.current.scrollHeight, 150) + "px";
     }
   }, [input]);
 
@@ -61,7 +66,7 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
       if (!response.ok) throw new Error("Failed to get response");
 
       const data = await response.json();
-      
+
       const assistantMessage: Message = {
         id: crypto.randomUUID(),
         role: "assistant",
@@ -81,7 +86,8 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
       const errorMessage: Message = {
         id: crypto.randomUUID(),
         role: "assistant",
-        content: "I apologize, but I'm having trouble responding right now. Please try again.",
+        content:
+          "I apologize, but I'm having trouble responding right now. Please try again.",
         timestamp: new Date(),
       };
       onNewMessage(errorMessage);
@@ -124,7 +130,7 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
       if (!response.ok) throw new Error("Failed to get response");
 
       const data = await response.json();
-      
+
       const assistantMessage: Message = {
         id: crypto.randomUUID(),
         role: "assistant",
@@ -160,30 +166,46 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
       {/* Messages Area */}
       <div className="flex-1 overflow-y-auto px-4 py-6 space-y-4">
         {messages.map((message, index) => (
-          <MessageBubble 
-            key={message.id} 
-            message={message} 
+          <MessageBubble
+            key={message.id}
+            message={message}
             isLatest={index === messages.length - 1}
           />
         ))}
-        
+
         {isLoading && (
           <div className="flex items-start gap-3 animate-fade-in">
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-deep)] flex items-center justify-center flex-shrink-0">
-              <svg className="w-4 h-4 text-[var(--background)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              <svg
+                className="w-4 h-4 text-[var(--background)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
               </svg>
             </div>
             <div className="message-assistant rounded-2xl rounded-tl-md px-4 py-3">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-                <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" style={{ animationDelay: "0.2s" }} />
-                <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" style={{ animationDelay: "0.4s" }} />
+                <div
+                  className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"
+                  style={{ animationDelay: "0.2s" }}
+                />
+                <div
+                  className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"
+                  style={{ animationDelay: "0.4s" }}
+                />
               </div>
             </div>
           </div>
         )}
-        
+
         <div ref={messagesEndRef} />
       </div>
 
@@ -201,7 +223,7 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
               className="flex-1 bg-transparent px-3 py-2 text-[var(--foreground)] placeholder:text-[var(--foreground-muted)]/50 resize-none focus:outline-none max-h-[150px]"
               disabled={isLoading}
             />
-            
+
             <div className="flex items-center gap-2 pb-1">
               <VoiceButton
                 onTranscript={handleVoiceInput}
@@ -209,24 +231,38 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
                 setIsRecording={setIsRecording}
                 disabled={isLoading}
               />
-              
+
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
                 className="p-2 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-deep)] text-[var(--background)] disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-[var(--accent)]/20 transition-all duration-200 hover:scale-105 active:scale-95"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                  />
                 </svg>
               </button>
             </div>
           </div>
-          
+
           <p className="text-xs text-center text-[var(--foreground-muted)]/60 mt-2">
             {isSpeaking ? (
               <span className="flex items-center justify-center gap-2">
                 <span className="voice-wave">
-                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
                 </span>
                 Brainac is speaking...
               </span>
@@ -239,4 +275,3 @@ export function ChatInterface({ bookContext, messages, onNewMessage }: ChatInter
     </div>
   );
 }
-

@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Brainac — Your AI Reading Companion",
-  description: "Talk to Brainac about any book. Get insights on characters, storylines, and situations — without spoilers.",
+  description:
+    "Talk to Brainac about any book. Get insights on characters, storylines, and situations — without spoilers.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -16,9 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

@@ -44,7 +44,9 @@ export async function POST(request: NextRequest) {
 CURRENT BOOK CONTEXT:
 - Title: "${bookContext.title}"
 - Author: ${bookContext.author}
-- Reader's current position: ${bookContext.currentChapter}${bookContext.totalChapters ? ` out of ${bookContext.totalChapters}` : ''}
+- Reader's current position: ${bookContext.currentChapter}${
+      bookContext.totalChapters ? ` out of ${bookContext.totalChapters}` : ""
+    }
 
 CRITICAL SPOILER PROTECTION RULES:
 1. NEVER reveal plot points, events, character developments, or any information from chapters/sections AFTER the reader's current position.
@@ -87,7 +89,9 @@ Remember: Your goal is to enhance the reading experience, not replace it. Protec
       max_tokens: 1000,
     });
 
-    const assistantMessage = completion.choices[0]?.message?.content || "I'm sorry, I couldn't generate a response.";
+    const assistantMessage =
+      completion.choices[0]?.message?.content ||
+      "I'm sorry, I couldn't generate a response.";
 
     // Check if we should generate an image (if message asks about visualizing something)
     const shouldGenerateImage = detectImageRequest(message);
@@ -95,7 +99,12 @@ Remember: Your goal is to enhance the reading experience, not replace it. Protec
 
     if (shouldGenerateImage) {
       try {
-        imageUrl = await generateImage(openai, message, bookContext, assistantMessage);
+        imageUrl = await generateImage(
+          openai,
+          message,
+          bookContext,
+          assistantMessage
+        );
       } catch (error) {
         console.error("Image generation failed:", error);
         // Continue without image

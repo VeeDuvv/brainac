@@ -58,7 +58,11 @@ export function MessageBubble({ message, isLatest }: MessageBubbleProps) {
       </div>
 
       {/* Message Content */}
-      <div className={`flex flex-col gap-2 max-w-[80%] ${isUser ? "items-end" : "items-start"}`}>
+      <div
+        className={`flex flex-col gap-2 max-w-[80%] ${
+          isUser ? "items-end" : "items-start"
+        }`}
+      >
         <div
           className={`rounded-2xl px-4 py-3 ${
             isUser
@@ -94,13 +98,25 @@ export function MessageBubble({ message, isLatest }: MessageBubbleProps) {
             <img
               src={message.imageUrl}
               alt="AI generated illustration"
-              className={`max-w-64 rounded-xl ${imageLoaded ? "block" : "hidden"}`}
+              className={`max-w-64 rounded-xl ${
+                imageLoaded ? "block" : "hidden"
+              }`}
               onLoad={() => setImageLoaded(true)}
             />
             <div className="absolute bottom-2 right-2 px-2 py-1 bg-black/50 backdrop-blur-sm rounded-md">
               <span className="text-xs text-white/80 flex items-center gap-1">
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                <svg
+                  className="w-3 h-3"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                  />
                 </svg>
                 AI Generated
               </span>
@@ -110,10 +126,12 @@ export function MessageBubble({ message, isLatest }: MessageBubbleProps) {
 
         {/* Timestamp */}
         <span className="text-xs text-[var(--foreground-muted)]/50">
-          {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+          {message.timestamp.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
         </span>
       </div>
     </div>
   );
 }
-

@@ -25,10 +25,7 @@ export async function POST(request: NextRequest) {
     const { text, voice = "nova" } = await request.json();
 
     if (!text) {
-      return NextResponse.json(
-        { error: "No text provided" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "No text provided" }, { status: 400 });
     }
 
     const mp3Response = await openai.audio.speech.create({
